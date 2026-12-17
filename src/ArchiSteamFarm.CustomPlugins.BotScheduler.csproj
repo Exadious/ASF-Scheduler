@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Version>2.0.0</Version>
+    <Nullable>annotations</Nullable>
+    <AsfDir Condition="'$(AsfDir)' == ''">$(MSBuildProjectDirectory)/../../asf-tools/api</AsfDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ArchiSteamFarm" HintPath="$(AsfDir)/ArchiSteamFarm.dll" Private="false" />
+  </ItemGroup>
+</Project>

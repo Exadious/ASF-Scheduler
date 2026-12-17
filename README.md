@@ -26,9 +26,23 @@ Whether you only want your bots running during the day, overnight, or on specifi
 
 ---
 
+## Compatibility and upgrades
+
+Version 2.0.0.0 targets ASF 7.0.0.12 (.NET 11). See the [changelog](CHANGELOG.md) for migration steps. Keep your existing BotScheduler.json. For a fresh install, create this file with an empty JSON array (`[]`) in the plugin folder. The repository sample contains an enabled schedule for all bots.
+
+## Build from source
+
+Install the .NET 11 SDK and unpack [ASF-generic.zip](https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.0.12). Run this command from the repository root with the absolute path to the folder containing ArchiSteamFarm.dll.
+
+```sh
+dotnet build src -c Release -p:AsfDir="/path/to/ASF"
+```
+
+Copy the plugin files from `src/bin/Release/net11.0` and the supplied Localization folder into the plugin directory.
+
 # Installation
 
-1. Download ASF-BotScheduler.zip from the latest release.
+1. Download [ASF-BotScheduler.zip](ASF-BotScheduler.zip) for ASF 7.
 2. Navigate to the plugins directory of your ArchiSteamFarm installation.
 3. Create a new folder (ArchiSteamFarm.CustomPlugins.BotScheduler) inside the plugins directory.
 4. Extract the contents of the downloaded .zip file into the folder you just created.
@@ -46,8 +60,8 @@ ArchiSteamFarm/
 └── ArchiSteamFarm.exe
 ```
 
-3. Restart ArchiSteamFarm.
-4. Check the ASF log to verify that the plugin has been loaded successfully.
+5. Restart ArchiSteamFarm.
+6. Check the ASF log to verify that the plugin has been loaded successfully.
 
 ---
 
@@ -169,3 +183,4 @@ Useful examples:
 # Disclaimer
 
 > This plugin is provided on **AS-IS** basis, without any guarantee at all. Author is not responsible for any harm, direct or indirect, that may be caused by using this plugin. You use this plugin at your own risk.
+
